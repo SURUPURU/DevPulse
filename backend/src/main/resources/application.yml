@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: devpulse-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/devpulse}
+    username: ${DATABASE_USERNAME:devpulse}
+    password: ${DATABASE_PASSWORD:devpulse_local_only}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  demo-mode: true
